@@ -7,6 +7,10 @@ const apiUrl = (process.env.API_URL || "http://localhost:5001").replace(
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
