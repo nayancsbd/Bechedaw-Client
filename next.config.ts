@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+const apiUrl = (process.env.API_URL || "http://localhost:5001").replace(
+  /\/+$/,
+  "",
+);
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
@@ -8,6 +13,14 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ibb.co" },
       { protocol: "https", hostname: "i.ibb.co.com" },
     ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${apiUrl}/api/:path*`,
+      },
+    ];
   },
   turbopack: {
     rules: {
