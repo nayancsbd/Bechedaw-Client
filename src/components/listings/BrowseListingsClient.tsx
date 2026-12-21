@@ -155,15 +155,26 @@ function isPriceRangeInvalid(minStr: string, maxStr: string): boolean {
   return minVal > maxVal;
 }
 
-export function BrowseListingsClient() {
+interface BrowseListingsClientProps {
+  lockedCategory?: CategoryItem;
+  basePath?: string;
+}
+
+export function BrowseListingsClient({
+  lockedCategory,
+  basePath = "/listings",
+}: BrowseListingsClientProps = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const paramsKey = searchParams.toString();
 
-  const filters = useMemo(
-    () => parseFilters(new URLSearchParams(paramsKey)),
-    [paramsKey],
-  );
+  const filters = useMemo(() => {
+    const parsed = parseFilters(new URLSearchParams(paramsKey));
+    if (lockedCategory) {
+      return { ...parsed, category: lockedCategory.id };
+    }
+    return parsed;
+  }, [lockedCategory, paramsKey]);
 
   const [drafts, setDrafts] = useState<{
     baseKey: string;
@@ -206,13 +217,16 @@ export function BrowseListingsClient() {
 
   const replaceUrl = useCallback(
     (nextState: FilterState) => {
-      const sp = buildSearchParams(nextState, false);
+      const stateForUrl = lockedCategory
+        ? { ...nextState, category: "" }
+        : nextState;
+      const sp = buildSearchParams(stateForUrl, false);
       const query = sp.toString();
-      router.replace(query ? `/listings?${query}` : "/listings", {
+      router.replace(query ? `${basePath}?${query}` : basePath, {
         scroll: false,
       });
     },
-    [router],
+    [basePath, lockedCategory, router],
   );
 
   const scheduleTextFilterUpdate = useCallback(
@@ -446,7 +460,7 @@ export function BrowseListingsClient() {
   const handleClearAll = () => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     setDrafts({ baseKey: "", q: "", minPrice: "", maxPrice: "" });
-    router.replace("/listings", { scroll: false });
+    router.replace(basePath, { scroll: false });
     setMobileOpen(false);
   };
 
@@ -470,7 +484,7 @@ export function BrowseListingsClient() {
       });
     }
 
-    if (filters.category) {
+    if (filters.category && !lockedCategory) {
       const catLabel =
         categoryLabelMap.get(filters.category) ??
         categoryLabelMap.get(filters.category.toLowerCase()) ??
@@ -522,7 +536,7 @@ export function BrowseListingsClient() {
     }
 
     return chips;
-  }, [categoryLabelMap, filters, replaceUrl]);
+  }, [categoryLabelMap, filters, lockedCategory, replaceUrl]);
 
   const activeFilterCount = activeChips.length;
   const total = data?.total ?? 0;
@@ -558,47 +572,51 @@ export function BrowseListingsClient() {
         </div>
       </div>
 
-      <Separator className="bg-[#E5E7EB]" />
+      {!lockedCategory ? (
+        <>
+          <Separator className="bg-[#E5E7EB]" />
 
-      <div className="space-y-2">
-        <Label
-          htmlFor={`${idPrefix}-category`}
-          className="text-sm font-semibold text-[#1F2937]"
-        >
-          Category
-        </Label>
-        <Select
-          value={filters.category || ALL_VALUE}
-          onValueChange={handleCategoryChange}
-        >
-          <SelectTrigger
-            id={`${idPrefix}-category`}
-            className="h-10 w-full rounded-lg border-[#E5E7EB] bg-white text-sm text-[#1F2937]"
-          >
-            <SelectValue>
-              {(value: string | null) => {
-                if (!value || value === ALL_VALUE) return "All Categories";
-                return (
-                  categoryLabelMap.get(value) ??
-                  categoryLabelMap.get(value.toLowerCase()) ??
-                  "All Categories"
-                );
-              }}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent align="start" alignItemWithTrigger={false}>
-            <SelectItem value={ALL_VALUE}>All Categories</SelectItem>
-            {(categories ?? []).map((cat) => (
-              <SelectItem key={cat.id} value={cat.id}>
-                {cat.name}
-                {typeof cat.listingCount === "number"
-                  ? ` (${cat.listingCount})`
-                  : ""}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+          <div className="space-y-2">
+            <Label
+              htmlFor={`${idPrefix}-category`}
+              className="text-sm font-semibold text-[#1F2937]"
+            >
+              Category
+            </Label>
+            <Select
+              value={filters.category || ALL_VALUE}
+              onValueChange={handleCategoryChange}
+            >
+              <SelectTrigger
+                id={`${idPrefix}-category`}
+                className="h-10 w-full rounded-lg border-[#E5E7EB] bg-white text-sm text-[#1F2937]"
+              >
+                <SelectValue>
+                  {(value: string | null) => {
+                    if (!value || value === ALL_VALUE) return "All Categories";
+                    return (
+                      categoryLabelMap.get(value) ??
+                      categoryLabelMap.get(value.toLowerCase()) ??
+                      "All Categories"
+                    );
+                  }}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent align="start" alignItemWithTrigger={false}>
+                <SelectItem value={ALL_VALUE}>All Categories</SelectItem>
+                {(categories ?? []).map((cat) => (
+                  <SelectItem key={cat.id} value={cat.id}>
+                    {cat.name}
+                    {typeof cat.listingCount === "number"
+                      ? ` (${cat.listingCount})`
+                      : ""}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </>
+      ) : null}
 
       <Separator className="bg-[#E5E7EB]" />
 
@@ -731,18 +749,20 @@ export function BrowseListingsClient() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <div className="mb-8 flex flex-col gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-          Marketplace
-        </p>
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
-          Browse Pre-Owned Listings
-        </h1>
-        <p className="max-w-2xl text-sm text-[#6B7280] sm:text-base">
-          Discover verified second-hand items across Bangladesh with live search,
-          category, price, condition, and location filters.
-        </p>
-      </div>
+      {!lockedCategory ? (
+        <div className="mb-8 flex flex-col gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+            Marketplace
+          </p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#1F2937] sm:text-3xl">
+            Browse Pre-Owned Listings
+          </h1>
+          <p className="max-w-2xl text-sm text-[#6B7280] sm:text-base">
+            Discover verified second-hand items across Bangladesh with live search,
+            category, price, condition, and location filters.
+          </p>
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
         <aside className="hidden lg:sticky lg:top-24 lg:block lg:w-72 lg:shrink-0">
