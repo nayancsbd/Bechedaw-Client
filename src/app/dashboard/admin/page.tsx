@@ -1,13 +1,11 @@
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import type { Metadata } from "next";
+import { AdminOverviewClient } from "@/components/dashboard/AdminOverviewClient";
+
+export const metadata: Metadata = {
+  title: "Admin Analytics | Bechedaw.com",
+  description: "Platform-wide users, listings, orders, and revenue metrics.",
+};
 
 export default function AdminDashboardPage() {
-  return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Admin"
-        title="Admin Dashboard"
-        subtitle="Full analytics and moderation tools coming in the dashboard phase."
-      />
-    </main>
-  );
+  return <AdminOverviewClient />;
 }
