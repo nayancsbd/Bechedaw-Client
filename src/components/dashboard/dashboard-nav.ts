@@ -50,7 +50,7 @@ export const DASHBOARD_NAV_BY_ROLE: Record<UserRole, DashboardNavItem[]> = {
     },
     {
       label: "Become a Seller",
-      href: "/become-seller",
+      href: "/dashboard/user/become-seller",
       icon: UserPlus,
     },
     {
