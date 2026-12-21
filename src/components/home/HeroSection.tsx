@@ -59,7 +59,7 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
           className="space-y-6 lg:col-span-6"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#0F766E]/20 bg-white px-3.5 py-1 text-xs font-semibold text-[#0F766E] shadow-sm">
@@ -131,7 +131,7 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+          transition={{ duration: 0.3, delay: 0.05, ease: "easeOut" }}
           className="lg:col-span-6"
         >
           <div className="grid grid-cols-12 gap-3 sm:gap-4">

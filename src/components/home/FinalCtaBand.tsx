@@ -22,7 +22,7 @@ export function FinalCtaBand() {
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.28 }}
         className="overflow-hidden rounded-2xl bg-[#0F766E] px-6 py-12 text-center shadow-md sm:px-12 sm:py-16"
       >
         <p className="text-xs font-bold uppercase tracking-widest text-[#CCFBF1]">

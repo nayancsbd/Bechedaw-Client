@@ -63,7 +63,7 @@ export function WhyChooseUs() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
                 className="flex h-full gap-4 rounded-xl border border-[#E5E7EB] bg-[#FAFAF7] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#CCFBF1] text-[#0F766E]">

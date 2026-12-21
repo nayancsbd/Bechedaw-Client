@@ -55,7 +55,7 @@ export function HowItWorks() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
                 className="group flex h-full flex-col rounded-xl border border-[#E5E7EB] bg-[#FAFAF7] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F766E]/40 hover:bg-white hover:shadow-sm"
               >
                 <div className="mb-4 flex items-center justify-between">

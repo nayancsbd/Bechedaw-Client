@@ -54,7 +54,7 @@ export function TestimonialsSection() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: idx * 0.05 }}
+            transition={{ duration: 0.25, delay: idx * 0.04 }}
             className="h-full"
           >
             <Card className="flex h-full flex-col rounded-xl border border-[#E5E7EB] bg-white py-0 shadow-sm transition-transform duration-200 hover:-translate-y-0.5">
