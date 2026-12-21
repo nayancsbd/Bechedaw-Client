@@ -136,3 +136,24 @@
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: #FFFFFF;
+    color: #1F2937;
+    box-shadow: none;
+    border: none;
+  }
+}

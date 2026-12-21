@@ -22,6 +22,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ConfirmDialog } from "@/components/dashboard/ConfirmDialog";
+import { OrderReceiptButtonAndSheet } from "@/components/dashboard/OrderReceipt";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { PriceTag } from "@/components/shared/PriceTag";
 import { StatusBadge } from "@/components/shared/StatusBadge";
@@ -395,6 +396,10 @@ export function UserOrderDetailClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {order.paymentStatus === "paid" ? (
+            <OrderReceiptButtonAndSheet order={order} />
+          ) : null}
+
           {canPayOrCancel ? (
             <>
               <Button
