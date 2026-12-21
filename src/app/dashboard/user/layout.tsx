@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { getServerSession } from "@/lib/server-session";
 
 export default async function UserDashboardLayout({
@@ -17,5 +18,14 @@ export default async function UserDashboardLayout({
     redirect("/unauthorized");
   }
 
-  return <>{children}</>;
+  return (
+    <DashboardShell
+      role={session.user.role}
+      userName={session.user.name}
+      userEmail={session.user.email}
+      userImage={session.user.image ?? undefined}
+    >
+      {children}
+    </DashboardShell>
+  );
 }

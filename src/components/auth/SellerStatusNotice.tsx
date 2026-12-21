@@ -1,5 +1,6 @@
 import { Clock, ShoppingBag, XCircle } from "lucide-react";
 import Link from "next/link";
+import { Logo } from "@/components/shared/Logo";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,7 +16,10 @@ export function SellerStatusNotice({ status, name }: SellerStatusNoticeProps) {
   const isRejected = status === "rejected";
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 items-center justify-center px-4 py-16">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-12">
+      <div className="mb-8">
+        <Logo href="/" />
+      </div>
       <Card className="w-full rounded-xl border border-[#E5E7EB] bg-white text-center shadow-sm">
         <CardContent className="p-8">
           <div

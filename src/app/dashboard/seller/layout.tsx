@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { SellerStatusNotice } from "@/components/auth/SellerStatusNotice";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { getServerSession } from "@/lib/server-session";
 
 export default async function SellerDashboardLayout({
@@ -26,5 +27,14 @@ export default async function SellerDashboardLayout({
     );
   }
 
-  return <>{children}</>;
+  return (
+    <DashboardShell
+      role="seller"
+      userName={session.user.name}
+      userEmail={session.user.email}
+      userImage={session.user.image ?? undefined}
+    >
+      {children}
+    </DashboardShell>
+  );
 }
