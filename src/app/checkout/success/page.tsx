@@ -5,7 +5,7 @@ import { CheckoutSuccessClient } from "@/components/checkout/CheckoutSuccessClie
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Payment Status | Bechedaw.com",
+  title: "Payment Status",
   description: "Verifying your Stripe payment on Bechedaw.com.",
 };
 

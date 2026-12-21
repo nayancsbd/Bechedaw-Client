@@ -5,7 +5,7 @@ import { NotificationsPageClient } from "@/components/dashboard/NotificationsPag
 import { getServerSession } from "@/lib/server-session";
 
 export const metadata: Metadata = {
-  title: "Notifications | Bechedaw.com",
+  title: "Notifications",
   description: "View and manage your Bechedaw.com notifications.",
 };
 

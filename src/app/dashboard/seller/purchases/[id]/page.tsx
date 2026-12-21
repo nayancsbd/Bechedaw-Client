@@ -5,7 +5,7 @@ import { UserOrderDetailClient } from "@/components/dashboard/UserOrderDetailCli
 const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 export const metadata: Metadata = {
-  title: "Purchase Details | Bechedaw.com",
+  title: "Purchase Details",
   description: "View order timeline, payment status, and buyer actions.",
 };
 

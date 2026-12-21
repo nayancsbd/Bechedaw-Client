@@ -3,7 +3,7 @@ import { ProfileFormClient } from "@/components/dashboard/ProfileFormClient";
 import { getServerSession } from "@/lib/server-session";
 
 export const metadata: Metadata = {
-  title: "Profile Settings | Bechedaw.com",
+  title: "Profile Settings",
   description: "Update your personal profile information on Bechedaw.com.",
 };
 

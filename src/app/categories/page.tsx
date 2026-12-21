@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CategoriesGridClient } from "@/components/categories/CategoriesGridClient";
 
 export const metadata: Metadata = {
-  title: "Categories | Bechedaw.com",
+  title: "Categories",
   description:
     "Browse all active pre-owned categories on Bechedaw.com and discover great second-hand deals.",
 };

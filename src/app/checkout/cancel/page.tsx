@@ -4,7 +4,7 @@ import { CheckoutCancelClient } from "@/components/checkout/CheckoutCancelClient
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Payment Cancelled | Bechedaw.com",
+  title: "Payment Cancelled",
   description: "Your Stripe checkout was cancelled. You can retry anytime.",
 };
 

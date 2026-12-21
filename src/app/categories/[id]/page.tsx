@@ -13,7 +13,7 @@ import type { ApiEnvelope, CategoryItem } from "@/types/marketplace";
 const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 export const metadata: Metadata = {
-  title: "Category Listings | Bechedaw.com",
+  title: "Category Listings",
   description:
     "Browse pre-owned listings inside this category with server-side filters, sorting, and pagination.",
 };

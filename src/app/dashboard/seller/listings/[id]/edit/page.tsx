@@ -5,7 +5,7 @@ import { SellerListingFormClient } from "@/components/dashboard/SellerListingFor
 const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 export const metadata: Metadata = {
-  title: "Edit Listing | Bechedaw.com",
+  title: "Edit Listing",
   description: "Update your pre-owned listing details.",
 };
 

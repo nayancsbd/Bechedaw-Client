@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminOrdersClient } from "@/components/dashboard/AdminOrdersClient";
 
 export const metadata: Metadata = {
-  title: "Manage Orders | Bechedaw.com",
+  title: "Manage Orders",
   description: "Monitor orders and process refund requests via Stripe.",
 };
 

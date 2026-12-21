@@ -6,7 +6,7 @@ import type { ApiEnvelope, ListingItem } from "@/types/marketplace";
 const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 export const metadata: Metadata = {
-  title: "Listing Details | Bechedaw.com",
+  title: "Listing Details",
   description:
     "View pre-owned item photos, condition, seller ratings, and community reviews on Bechedaw.com.",
 };

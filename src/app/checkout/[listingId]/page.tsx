@@ -5,7 +5,7 @@ import { CheckoutClient } from "@/components/checkout/CheckoutClient";
 const OBJECT_ID_REGEX = /^[a-f\d]{24}$/i;
 
 export const metadata: Metadata = {
-  title: "Checkout | Bechedaw.com",
+  title: "Checkout",
   description: "Complete your order securely with Stripe Checkout.",
 };
 

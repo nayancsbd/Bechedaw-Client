@@ -15,7 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "About Us | Bechedaw.com",
+  title: "About Us",
   description:
     "Learn about Bechedaw.com's mission to build a trusted, role-based community marketplace for pre-owned goods.",
 };

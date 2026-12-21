@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BecomeSellerClient } from "@/components/dashboard/BecomeSellerClient";
 
 export const metadata: Metadata = {
-  title: "Become a Seller | Bechedaw.com",
+  title: "Become a Seller",
   description: "Apply to become a verified seller on Bechedaw.com.",
 };
 

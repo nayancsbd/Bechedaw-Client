@@ -5,7 +5,7 @@ import { ListingCardSkeleton } from "@/components/listings/ListingCardSkeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Browse Listings | Bechedaw.com",
+  title: "Browse Listings",
   description:
     "Explore verified pre-owned goods across Bangladesh. Filter by category, price, condition, and location.",
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UserOverviewClient } from "@/components/dashboard/UserOverviewClient";
 
 export const metadata: Metadata = {
-  title: "Buyer Dashboard | Bechedaw.com",
+  title: "Buyer Dashboard",
   description: "Track your orders, spending, wishlist, and recent reviews.",
 };
 

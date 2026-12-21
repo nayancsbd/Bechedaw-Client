@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminReviewsClient } from "@/components/dashboard/AdminReviewsClient";
 
 export const metadata: Metadata = {
-  title: "Moderate Reviews | Bechedaw.com",
+  title: "Moderate Reviews",
   description: "Inspect and moderate buyer reviews on Bechedaw.com.",
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminTransactionsClient } from "@/components/dashboard/AdminTransactionsClient";
 
 export const metadata: Metadata = {
-  title: "Transactions | Bechedaw.com",
+  title: "Transactions",
   description: "Read-only audit ledger of Stripe transactions and revenue.",
 };
 
