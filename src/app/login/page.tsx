@@ -126,9 +126,12 @@ function LoginFormContent() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
+      const origin =
+        typeof window !== "undefined" ? window.location.origin : "";
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: callbackUrl ?? "/",
+        callbackURL: `${origin}${callbackUrl ?? "/dashboard"}`,
+        errorCallbackURL: `${origin}/login`,
       });
       if (result?.error) {
         toast.error(

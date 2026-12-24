@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -328,14 +329,16 @@ export function DashboardShell({
                 sideOffset={8}
                 className="w-56 rounded-xl border border-[#E5E7EB] bg-white p-1 shadow-lg"
               >
-                <DropdownMenuLabel className="px-2.5 py-2">
-                  <p className="truncate text-sm font-semibold text-[#1F2937]">
-                    {userName}
-                  </p>
-                  <p className="truncate text-xs font-normal text-[#6B7280]">
-                    {userEmail}
-                  </p>
-                </DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="px-2.5 py-2">
+                    <p className="truncate text-sm font-semibold text-[#1F2937]">
+                      {userName}
+                    </p>
+                    <p className="truncate text-xs font-normal text-[#6B7280]">
+                      {userEmail}
+                    </p>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => router.push(profileHref)}
