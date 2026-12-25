@@ -2,7 +2,7 @@
 
 Frontend web application for **Bechedaw.com**, a role-based community marketplace for pre-owned goods built with Next.js App Router, TypeScript, Tailwind CSS v4, ShadCN UI, Motion, Recharts, Better Auth, React Hook Form, Zod, and Sonner.
 
-- **Live Client URL:** `` 
+- **Live Client URL:** `https://bechedaw-nayanbddm.vercel.app` 
 - **Live Server API URL:** ``
 - **Client Repo:** `https://github.com/nayancsbd/Bechedaw-Client`
 - **Server Repo:** `https://github.com/nayancsbd/Bechedaw-Server`

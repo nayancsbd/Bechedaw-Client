@@ -55,7 +55,7 @@ export function OrderReceiptButtonAndSheet({ order }: OrderReceiptProps) {
       >
         <div className="border-b-2 border-[#0F766E] pb-4">
           <a
-            href="https://bechedaw.nayanbddm.vercel.app"
+            href="https://bechedaw-nayanbddm.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="text-2xl font-extrabold text-[#1F2937] no-underline"
@@ -142,7 +142,7 @@ export function OrderReceiptButtonAndSheet({ order }: OrderReceiptProps) {
         <p className="mt-8 border-t border-[#E5E7EB] pt-4 text-center text-xs text-[#6B7280]">
           Thank you for shopping sustainably on{" "}
           <a
-            href="https://bechedaw.nayanbddm.vercel.app"
+            href="https://bechedaw-nayanbddm.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-[#0F766E] no-underline"
