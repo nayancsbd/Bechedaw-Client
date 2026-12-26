@@ -5,6 +5,8 @@ import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatBDT } from "@/lib/format";
 
+const SITE_URL = "https://bechedaw-nayanbddm.vercel.app";
+
 interface OrderReceiptProps {
   order: {
     id: string;
@@ -55,15 +57,23 @@ export function OrderReceiptButtonAndSheet({ order }: OrderReceiptProps) {
       >
         <div className="border-b-2 border-[#0F766E] pb-4">
           <a
-            href="https://bechedaw-nayanbddm.vercel.app"
+            href={SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-2xl font-extrabold text-[#1F2937] no-underline"
+            className="inline-block text-2xl font-extrabold text-[#1F2937] no-underline"
           >
             Bechedaw<span className="text-[#F59E0B]">.com</span>
           </a>
           <p className="text-xs text-[#6B7280]">
-            Official Paid Order Receipt
+            Official Paid Order Receipt ·{" "}
+            <a
+              href={SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#0F766E] underline"
+            >
+              {SITE_URL}
+            </a>
           </p>
         </div>
 
@@ -142,12 +152,12 @@ export function OrderReceiptButtonAndSheet({ order }: OrderReceiptProps) {
         <p className="mt-8 border-t border-[#E5E7EB] pt-4 text-center text-xs text-[#6B7280]">
           Thank you for shopping sustainably on{" "}
           <a
-            href="https://bechedaw-nayanbddm.vercel.app"
+            href={SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[#0F766E] no-underline"
+            className="font-medium text-[#0F766E] underline"
           >
-            Bechedaw.com
+            {SITE_URL}
           </a>
           . Payments verified via Stripe.
         </p>
